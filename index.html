@@ -13,7 +13,7 @@ dataLayer.push(arguments);
 
 gtag('js', new Date());
 
-gtag('config', 'G-XXXXXXXXXX');
+gtag('config', 'G-0VB1PLZM5L');
 
 </script>
   <meta charset="UTF-8" />
@@ -96,26 +96,31 @@ nav h2{
   font-size:1.8rem;
   font-weight:800;
   letter-spacing:2px;
-  background:linear-gradient(90deg,#38bdf8,#7c3aed,#38bdf8);
-  background-size:200%;
-  -webkit-background-clip:text;
-  -webkit-text-fill-color:transparent;
-  animation:logoGlow 4s linear infinite;
+  color:#38bdf8;
+  text-shadow:
+    0 0 8px rgba(56,189,248,0.6),
+    0 0 16px rgba(124,58,237,0.4);
+  animation:logoGlow 3s ease-in-out infinite alternate;
   cursor:pointer;
 }
 
 nav h2:hover{
   transform:scale(1.08);
-  filter:drop-shadow(0 0 15px #38bdf8);
+  text-shadow:
+    0 0 12px rgba(56,189,248,0.9),
+    0 0 24px rgba(124,58,237,0.7);
 }
 
-
 @keyframes logoGlow{
-  0%{
-    background-position:0%;
+  from{
+    text-shadow:
+      0 0 8px rgba(56,189,248,0.5),
+      0 0 16px rgba(124,58,237,0.3);
   }
-  100%{
-    background-position:200%;
+  to{
+    text-shadow:
+      0 0 14px rgba(56,189,248,0.9),
+      0 0 28px rgba(124,58,237,0.7);
   }
 }
 
@@ -799,9 +804,245 @@ nav ul li a:hover i{
 }
 
 }
+
+/* Premium Loading Screen */
+#loader{
+  position:fixed;
+  inset:0;
+  background:#0f172a;
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  flex-direction:column;
+  z-index:9999;
+  transition:opacity 0.6s ease, visibility 0.6s ease;
+}
+
+#loader.hidden{
+  opacity:0;
+  visibility:hidden;
+}
+
+/* Stylish Animated SJ Logo */
+.loader-logo{
+  width:120px;
+  height:120px;
+  border-radius:30px;
+  background:linear-gradient(135deg,#38bdf8,#7c3aed,#38bdf8);
+  background-size:200% 200%;
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  font-size:3rem;
+  font-weight:900;
+  color:#fff;
+  position:relative;
+  overflow:hidden;
+  animation:gradientShift 3s ease infinite,
+             logoFloat 2s ease-in-out infinite,
+             loaderGlow 2s ease-in-out infinite alternate;
+  box-shadow:0 0 25px rgba(56,189,248,0.5);
+}
+
+/* Shining Effect */
+.loader-logo::before{
+  content:"";
+  position:absolute;
+  top:-50%;
+  left:-50%;
+  width:200%;
+  height:200%;
+  background:linear-gradient(
+    120deg,
+    transparent 30%,
+    rgba(255,255,255,0.35) 50%,
+    transparent 70%
+  );
+  transform:rotate(25deg);
+  animation:shine 2.5s linear infinite;
+}
+
+@keyframes gradientShift{
+  0%{background-position:0% 50%;}
+  50%{background-position:100% 50%;}
+  100%{background-position:0% 50%;}
+}
+
+@keyframes logoFloat{
+  0%,100%{transform:translateY(0) rotate(0deg);}
+  50%{transform:translateY(-8px) rotate(3deg);}
+}
+
+@keyframes loaderGlow{
+
+  from{
+      box-shadow:
+      0 0 20px #38bdf8,
+      0 0 40px rgba(56,189,248,.4);
+  }
+
+  to{
+      box-shadow:
+      0 0 35px #38bdf8,
+      0 0 70px rgba(56,189,248,.7);
+  }
+
+}
+
+@keyframes shine{
+  0%{transform:translateX(-100%) rotate(25deg);}
+  100%{transform:translateX(100%) rotate(25deg);}
+}
+
+.loader-text{
+  margin-top:20px;
+  font-size:1rem;
+  color:#38bdf8;
+  letter-spacing:4px;
+  font-family:"Courier New", monospace;
+  text-transform:uppercase;
+  text-shadow:0 0 10px rgba(56,189,248,.7);
+}
+
+.loader-bar{
+  width:180px;
+  height:4px;
+  background:rgba(255,255,255,0.1);
+  border-radius:10px;
+  margin-top:20px;
+  overflow:hidden;
+}
+.loader-percent{
+  margin-top:12px;
+  color:#38bdf8;
+  font-size:.95rem;
+  font-family:"Courier New", monospace;
+  letter-spacing:2px;
+}
+
+.loader-progress{
+    width:0%;
+    height:100%;
+    background:linear-gradient(90deg,#38bdf8,#7c3aed);
+    border-radius:10px;
+    transition:width .2s linear;
+    box-shadow:0 0 15px #38bdf8;
+}
+
+@keyframes pulse{
+  0%,100%{transform:scale(1); box-shadow:0 0 20px rgba(56,189,248,0.4);}
+  50%{transform:scale(1.08); box-shadow:0 0 40px rgba(124,58,237,0.6);}
+}
+
+.access-granted{
+    color:#22c55e !important;
+    text-shadow:0 0 15px #22c55e;
+    animation:blink .6s linear 3;
+}
+
+
+/* Floating Theme Toggle - Left Bottom */
+.theme-toggle{
+  position:fixed;
+  bottom:20px;
+  left:20px;
+  width:55px;
+  height:55px;
+  border-radius:50%;
+  border:none;
+  background:linear-gradient(135deg,#38bdf8,#7c3aed);
+  color:#fff;
+  font-size:1.4rem;
+  cursor:pointer;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  z-index:1000;
+  box-shadow:0 10px 25px rgba(56,189,248,0.35);
+  transition:all 0.3s ease;
+}
+
+.theme-toggle:hover{
+  transform:scale(1.15) rotate(180deg);
+  box-shadow:0 15px 35px rgba(124,58,237,0.45);
+}
+
+body.light-theme .theme-toggle{
+  background:linear-gradient(135deg,#f59e0b,#f97316);
+}
+
+/* Light Theme */
+body.light-theme{
+  background:#f8fafc;
+  color:#0f172a;
+}
+
+body.light-theme nav{
+  background:rgba(255,255,255,0.85);
+  border:1px solid rgba(15,23,42,0.1);
+}
+
+body.light-theme .glass{
+  background:rgba(255,255,255,0.75);
+  border:1px solid rgba(15,23,42,0.08);
+}
+
+body.light-theme .section-title,
+body.light-theme .hero-content h1,
+body.light-theme .skill-card span,
+body.light-theme .timeline-card p{
+  color:#0f172a;
+}
+
+body.light-theme .hero-content p,
+body.light-theme .timeline-card p{
+  color:#475569;
+}
+
+body.light-theme nav ul li a{
+  color:#0f172a;
+}
+
+body.light-theme footer{
+  color:#475569;
+  border-top:1px solid rgba(15,23,42,0.08);
+}
+
+.access-granted{
+    color:#22c55e !important;
+    text-shadow:0 0 12px #22c55e;
+    animation:blink .5s linear 3;
+}
+
+@keyframes blink{
+    50%{
+        opacity:.3;
+    }
+}
   </style>
 </head>
 <body>
+ <div id="loader">
+
+    <div class="loader-content">
+
+        <h1 class="loader-logo">SJ</h1>
+
+        <p class="loader-text" id="loader-text">
+            INITIALIZING...
+        </p>
+
+        <div class="loader-bar">
+            <div class="loader-progress" id="loader-progress"></div>
+        </div>
+
+        <p class="loader-percent" id="loader-percent">
+            0%
+        </p>
+
+    </div>
+
+</div>
 
   <!-- Particle Background -->
   <div id="particles-js"></div>
@@ -813,7 +1054,6 @@ nav ul li a:hover i{
   <div class="menu-toggle" id="menuToggle">
     <i class="fa-solid fa-bars"></i>
   </div>
-
  <ul id="navMenu">
   <li>
     <a href="#about">
@@ -939,7 +1179,7 @@ As a fresher, I am enthusiastic about applying my technical knowledge in real-wo
           <span>Django</span>
         </div>
         <div class="skill-card">
-          <i class="fa-solid fa-flask"></i>
+          <i class="fa-solid fa-vial"></i>
           <span>Flask</span>
         </div>
         <div class="skill-card">
@@ -1148,12 +1388,12 @@ Developed projects like SarveSmart, Movie Website and Premium Portfolio Website.
     </a>
 
     <!-- Twitter / X -->
-    <a href="https://twitter.com/your-twitter" target="_blank" class="contact-icon" title="Twitter / X">
+    <a href="https://x.com/Samyakj6456" target="_blank" class="contact-icon" title="Twitter / X">
       <i class="fa-brands fa-x-twitter"></i>
     </a>
 
     <!-- WhatsApp -->
-    <a href="https://wa.me/91XXXXXXXXXX" target="_blank" class="contact-icon" title="WhatsApp">
+    <a href="https://wa.me/917489652331" target="_blank" class="contact-icon" title="WhatsApp">
       <i class="fa-brands fa-whatsapp"></i>
     </a>
 
@@ -1164,6 +1404,10 @@ Developed projects like SarveSmart, Movie Website and Premium Portfolio Website.
 
   </div>
 </section>
+<!-- Theme Toggle Button -->
+<button id="themeToggle" class="theme-toggle">
+  <i class="fa-solid fa-moon"></i>
+</button>
 
 <!-- Advanced AI Chat Widget -->
 <div class="chat-widget">
@@ -1293,17 +1537,17 @@ const portfolioData = {
 
   internship: "Yes, Samyak is open to internship opportunities in Python Full Stack Development, Web Development, and AI-related roles.",
 
-  linkedin: "You can connect with Samyak on LinkedIn: https://www.linkedin.com/in/your-linkedin",
+  linkedin: "You can connect with Samyak on LinkedIn: https://www.linkedin.com/in/samyak-jain-6a4a0536a",
 
-  github: "You can view Samyak's projects on GitHub: https://github.com/your-github",
+  github: "You can view Samyak's projects on GitHub: https://github.com/samyakjain000",
 
-  instagram: "You can follow Samyak on Instagram: https://www.instagram.com/your-instagram",
+  instagram: "You can follow Samyak on Instagram: https://www.instagram.com/jain_samyak24",
 
-  facebook: "You can connect with Samyak on Facebook: https://www.facebook.com/your-facebook",
+  facebook: "You can connect with Samyak on Facebook: https://www.facebook.com/profile.php?id=61558213469526",
 
-  whatsapp: "You can chat with Samyak on WhatsApp: https://wa.me/91XXXXXXXXXX",
+  whatsapp: "You can chat with Samyak on WhatsApp: https://wa.me/917489652331",
 
-  phone: "You can call Samyak at: +91 XXXXXXXXXX"
+  phone: "You can call Samyak at: +91 7489652331"
 };
 
 function getBotResponse(message) {
@@ -1409,6 +1653,77 @@ document.querySelectorAll("#navMenu a").forEach(link => {
     navMenu.classList.remove("active");
     menuToggle.querySelector("i").classList.replace("fa-xmark", "fa-bars");
   });
+});
+
+    // Premium JARVIS Loader
+window.addEventListener("load", () => {
+
+    const loader = document.getElementById("loader");
+    const loaderText = document.getElementById("loader-text");
+    const progress = document.getElementById("loader-progress");
+    const percentText = document.getElementById("loader-percent");
+
+    const messages = [
+        "INITIALIZING...",
+        "LOADING MODULES...",
+        "AUTHENTICATING..."
+    ];
+
+    let percent = 0;
+
+    const interval = setInterval(() => {
+
+        percent++;
+
+        progress.style.width = percent + "%";
+        percentText.textContent = percent + "%";
+
+        if (percent === 10)
+            loaderText.textContent = messages[0];
+
+        if (percent === 45)
+            loaderText.textContent = messages[1];
+
+        if (percent === 75)
+            loaderText.textContent = messages[2];
+
+        if (percent >= 100) {
+
+            clearInterval(interval);
+
+            loaderText.textContent = "✓ ACCESS GRANTED";
+            loaderText.classList.add("access-granted");
+
+            percentText.style.display = "none";
+
+            setTimeout(() => {
+                loader.classList.add("hidden");
+            }, 1200);
+        }
+
+    }, 20);
+
+});
+// Dark/Light Theme Toggle
+const themeToggle = document.getElementById("themeToggle");
+const themeIcon = themeToggle.querySelector("i");
+
+// Load saved theme
+if(localStorage.getItem("theme") === "light"){
+  document.body.classList.add("light-theme");
+  themeIcon.classList.replace("fa-moon", "fa-sun");
+}
+
+themeToggle.addEventListener("click", () => {
+  document.body.classList.toggle("light-theme");
+
+  if(document.body.classList.contains("light-theme")){
+    themeIcon.classList.replace("fa-moon", "fa-sun");
+    localStorage.setItem("theme", "light");
+  } else {
+    themeIcon.classList.replace("fa-sun", "fa-moon");
+    localStorage.setItem("theme", "dark");
+  }
 });
   </script>
 
